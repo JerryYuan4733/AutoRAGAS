@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            padding: 0;
+        }
+
+        .left {
+            width: 50%;
+            padding: 40pt;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right {
+            width: 50%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 28pt;
+            color: #ffe135;
+            margin: 0 0 20pt 0;
+        }
+
+        .step {
+            margin-bottom: 20pt;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-num-container {
+            width: 24pt;
+            height: 24pt;
+            background: #00ffff;
+            border-radius: 50%;
+            margin-right: 10pt;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-num-p {
+            color: #000;
+            font-weight: bold;
+            font-size: 14pt;
+            margin: 0;
+        }
+
+        .step-text-p {
+            font-size: 16pt;
+            margin: 0;
+        }
+
+        .criteria {
+            margin-top: 20pt;
+            border: 1pt dashed #666;
+            padding: 10pt;
+            border-radius: 5pt;
+            background: #222;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5pt;
+        }
+
+        /* Use spaces instead of margin on span */
+        .rating-p {
+            margin: 0;
+            font-size: 14pt;
+        }
+
+        .score-good {
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        .score-bad {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .score-avg {
+            color: #aaa;
+            font-weight: bold;
+        }
+
+        .img-placeholder {
+            width: 340pt;
+            height: 250pt;
+            border: 1pt solid #444;
+            box-shadow: 0 0 15px rgba(255, 225, 53, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111;
+        }
+
+        .img-text {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="left">
+        <h1>效果验证：考考它</h1>
+
+        <div class="step">
+            <div class="step-num-container">
+                <p class="step-num-p">1</p>
+            </div>
+            <p class="step-text-p">在“检索测试”输入真实业务问题</p>
+        </div>
+        <div class="step">
+            <div class="step-num-container">
+                <p class="step-num-p">2</p>
+            </div>
+            <p class="step-text-p">查看 AI 找回了哪些片段 (Chunks)</p>
+        </div>
+
+        <div class="criteria">
+            <div class="rating">
+                <p class="rating-p"><span class="score-good">完美</span>&nbsp;&nbsp;准确找回，无废话</p>
+            </div>
+            <div class="rating">
+                <p class="rating-p"><span class="score-avg">及格</span>&nbsp;&nbsp;找回长篇大论，需总结</p>
+            </div>
+            <div class="rating">
+                <p class="rating-p"><span class="score-bad">不及格</span>&nbsp;&nbsp;未召回 (查无此人) 或 串台</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="right">
+        <div class="img-placeholder">
+            <p class="img-text">Interface Screenshot Placeholder</p>
+        </div>
+    </div>
+</body>
+
+</html>

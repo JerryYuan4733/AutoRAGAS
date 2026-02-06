@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG知识库操作手册 - 演示版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #60a5fa;
+            --primary-dark: #1e40af;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --gradient-1: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --gradient-2: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .page-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            background: #eaeff5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 1.8rem;
+            background: var(--gradient-1);
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: #1e293b;
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-section {
+            padding: 15px 0;
+        }
+
+        .nav-title {
+            padding: 0 30px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 30px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: rgba(37, 99, 235, 0.2);
+            color: white;
+            border-left-color: var(--primary-light);
+        }
+
+        .nav-num {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            margin-right: 12px;
+        }
+
+        /* Cards & Sections */
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Header Canvas */
+        .header-section {
+            background: var(--gradient-1);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+        }
+
+        /* Factory Metaphor Diagram */
+        .factory-diagram {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .factory-node {
+            flex: 1;
+            min-width: 200px;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .factory-node h4 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .factory-node .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .arrow-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #cbd5e1;
+        }
+
+        /* Gallery Grid for SVGs */
+        .svg-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .svg-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .svg-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .svg-card img {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .svg-card h4 {
+            color: var(--text-primary);
+        }
+
+        /* Steps */
+        .step-list {
+            counter-reset: steps;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            background: #fffbeb;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #fcd34d;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-yellow);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Warning/Info Boxes */
+        .info-box {
+            background: #ecfdf5;
+            border-left: 5px solid var(--accent-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box {
+            background: #fff1f2;
+            border-left: 5px solid var(--accent-red);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Metadata Funnel Visualization */
+        .funnel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .funnel-layer {
+            width: 80%;
+            text-align: center;
+            padding: 15px;
+            margin: 5px 0;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .funnel-1 {
+            width: 100%;
+            background: #94a3b8;
+        }
+
+        .funnel-2 {
+            width: 80%;
+            background: #64748b;
+        }
+
+        .funnel-3 {
+            width: 60%;
+            background: #475569;
+        }
+
+        .funnel-arrow {
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .comparison-table th {
+            background: #f1f5f9;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .good-col {
+            color: var(--accent-green);
+            font-weight: 500;
+        }
+
+        .bad-col {
+            color: var(--accent-red);
+            font-weight: 500;
+        }
+
+        /* Images */
+        .img-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .img-wrapper img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .caption {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: 0.3s;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                right: 20px;
+                bottom: 20px;
+                z-index: 2000;
+                background: var(--primary);
+                color: white;
+                width: 50px;
+                height: 50px;
+                border-radius: 25px;
+                border: none;
+                font-size: 1.5rem;
+                box-shadow: var(--shadow-lg);
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('active')"
+        style="display:none;">☰</button>
+
+    <div class="page-wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 style="font-size:1.2rem; margin:0; color:white;">📚 RAG 知识库</h2>
+                <p style="font-size:0.8rem; color:#94a3b8; margin-top:5px;">非技术人员操作手册 v2.0</p>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">快速入门</div>
+                <a href="#overview" class="nav-item active">
+                    <div class="nav-num">01</div>总览：智能客服工厂
+                </a>
+                <a href="#workflow" class="nav-item">
+                    <div class="nav-num">02</div>核心工作流
+                </a>
+                <a href="#upload" class="nav-item">
+                    <div class="nav-num">03</div>上传与解析
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">解析模式图解</div>
+                <a href="#mode-manual" class="nav-item">
+                    <div class="nav-num">04</div>手册 Manual
+                </a>
+                <a href="#mode-table" class="nav-item">
+                    <div class="nav-num">05</div>表格 Table
+                </a>
+                <a href="#mode-qa" class="nav-item">
+                    <div class="nav-num">06</div>问答对 Q&A
+                </a>
+                <a href="#mode-others" class="nav-item">
+                    <div class="nav-num">07</div>其他模式
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">进阶技巧</div>
+                <a href="#metadata" class="nav-item">
+                    <div class="nav-num">08</div>元数据过滤
+                </a>
+                <a href="#rules" class="nav-item">
+                    <div class="nav-num">09</div>文档黄金法则
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+
+                <!-- Header -->
+                <div class="header-section">
+                    <h1>📚 RAG 知识库操作演示</h1>
+                    <p>化繁为简：如何把文档变成 AI 的智慧？</p>
+                    <div style="margin-top: 20px;">
+                        <span
+                            style="background:rgba(255,255,255,0.2); padding:5px 15px; border-radius:20px; font-size:0.9rem;">📅
+                            2026-02-05 更新</span>
+                        <span
+                            style="background:rgba(255,255,255,0.2); padding:5px 15px; border-radius:20px; font-size:0.9rem; margin-left:10px;">🎯
+                            面向运营人员</span>
+                    </div>
+                </div>
+
+                <!-- 1. Overview -->
+                <div id="overview" class="section">
+                    <h2>🚀 总览：您的“智能客服工厂”</h2>
+                    <p>不要被复杂的界面吓倒。把 RAGFlow 想象成一家工厂，您的工作就是管理<strong>原料（文档）</strong>和<strong>检查产品（回答）</strong>。</p>
+
+                    <div class="factory-diagram">
+                        <div class="factory-node">
+                            <span class="icon">🏭</span>
+                            <h4>总控台</h4>
+                            <p>系统主界面<br>Dashboard</p>
+                        </div>
+                        <div class="arrow-right">→</div>
+                        <div class="factory-node" style="border-color:#10b981; background:#ecfdf5;">
+                            <span class="icon">📦</span>
+                            <h4>原料仓库</h4>
+                            <p><strong>知识库</strong><br>负责“进货”和整理</p>
+                        </div>
+                        <div class="arrow-right">→</div>
+                        <div class="factory-node" style="border-color:#f59e0b; background:#fffbeb;">
+                            <span class="icon">🛍️</span>
+                            <h4>体验店</h4>
+                            <p><strong>聊天窗口</strong><br>负责“验货”和测试</p>
+                        </div>
+                    </div>
+
+                    <div class="img-wrapper">
+                        <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ABmOoWbVVAWPVOaw/img/c7c76a5b-7f59-48b9-9a86-53b96531614f.png"
+                            alt="主界面">
+                        <p class="caption">图：RAGFlow 主界面，上半部分是“仓库”，下半部分是“体验店”</p>
+                    </div>
+                </div>
+
+                <!-- 2. Workflow -->
+                <div id="workflow" class="section">
+                    <h2>⚙️ 核心工作流 (SOP)</h2>
+                    <p>只需记住三个关键动作：上传、解析、测试。</p>
+
+                    <div class="step-list">
+                        <div class="step-item">
+                            <div class="step-num">1</div>
+                            <div>
+                                <h4>上传文件 (Inbound)</h4>
+                                <p>在“知识库”中点击 <code>+ 文件</code>。支持 Word, PDF, Excel 等格式。<br><strong>关键点：</strong>
+                                    始终勾选“应用全局自动元数据设置”。</p>
+                            </div>
+                        </div>
+                        <div class="step-item" style="border-color:#60a5fa; background:#eff6ff;">
+                            <div class="step-num" style="background:var(--primary);">2</div>
+                            <div>
+                                <h4>智能解析 (Processing)</h4>
+                                <p>这是 AI “阅读”文档的过程。由于不同文档结构不同（书、表格、PPT），必须选择正确的<strong>解析模式</strong>。</p>
+                                <p style="font-size:0.9rem; color:#64748b;">(详见后文“解析模式图解”)</p>
+                            </div>
+                        </div>
+                        <div class="step-item" style="border-color:#34d399; background:#ecfdf5;">
+                            <div class="step-num" style="background:var(--accent-green);">3</div>
+                            <div>
+                                <h4>对话验货 (Quality Check)</h4>
+                                <p>去“聊天”窗口，模拟用户提问。检查 AI 是否能答对。如果答不对，说明第 2 步解析模式选错了，或者原文档写得不清楚。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Upload Detail -->
+                <div id="upload" class="section">
+                    <h2>📤 细节演示：上传与解析状态</h2>
+
+                    <div class="img-wrapper">
+                        <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ABmOoWbVVAWPVOaw/img/7e7e3667-fbaa-4a9f-84ae-57c7192d5611.png"
+                            alt="解析状态">
+                        <p class="caption">图：解析过程中的状态显示</p>
+                    </div>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>图标</th>
+                                <th>状态</th>
+                                <th>您需要做什么</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-size:1.5rem;">🔄</td>
+                                <td><strong>解析中</strong></td>
+                                <td>请耐心等待，不要删除文件。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-size:1.5rem;">✅</td>
+                                <td><strong>成功</strong></td>
+                                <td>点击文件名，查看“切片 (Chunk)”效果，确认文字没有乱码。</td>
+                            </tr>
+                            <tr>
+                                <td style="font-size:1.5rem;">❌</td>
+                                <td><strong>失败</strong></td>
+                                <td>文件可能加密、损坏或格式过于复杂。尝试转为 TXT 或 Markdown 上传。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 4. Manual Mode -->
+                <div id="mode-manual" class="section">
+                    <h2>📖 解析模式：手册 (Manual)</h2>
+                    <p><strong>适用场景：</strong> 有清晰层级结构的员工手册、操作指南、产品说明书。</p>
+
+                    <div class="svg-gallery">
+                        <div class="svg-card">
+                            <img src="manual-02.1a214f22.svg" alt="Manual Diagram">
+                            <h4>层级切分原理</h4>
+                            <p style="font-size:0.9rem; margin-top:10px;">AI 会识别 H1, H2, H3 标题，把同一章的内容归在一起，避免知识碎片化。</p>
+                        </div>
+                        <div class="info-box">
+                            <p><strong>关键要求：</strong> 文档必须有 Word/PDF 目录大纲。如果只用“字号加粗”而不用“标题样式”，AI 识别不到。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Table Mode -->
+                <div id="mode-table" class="section">
+                    <h2>📊 解析模式：表格 (Table)</h2>
+                    <p><strong>适用场景：</strong> 价格表、通讯录、参数对比表。</p>
+
+                    <div class="svg-gallery">
+                        <div class="svg-card">
+                            <img src="table-02.e4d2487c.svg" alt="Table Diagram">
+                            <h4>行记录识别</h4>
+                            <p style="font-size:0.9rem; margin-top:10px;">AI 逐行读取数据。每一行被视为一条完整的记录。</p>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <p><strong>❌ 严禁合并单元格！</strong> <br>所有的表格必须是标准的二维表（行x列）。复杂的嵌套表头会让 AI 精神错乱。</p>
+                    </div>
+                </div>
+
+                <!-- 6. QA Mode -->
+                <div id="mode-qa" class="section">
+                    <h2>🙋 解析模式：问答对 (Q&A)</h2>
+                    <p><strong>推荐指数：⭐⭐⭐⭐⭐ (效果最好)</strong><br><strong>适用场景：</strong> 客服话术、FAQ。</p>
+
+                    <div class="svg-gallery">
+                        <div class="svg-card">
+                            <!-- Using Excel screenshot representation or icon if svg not available specifically for QA structure, reusing general logic styling -->
+                            <div style="font-size:4rem; margin-bottom:10px;">📋</div>
+                            <h4>Excel 问答结构</h4>
+                            <p>A列写问题，B列写答案。</p>
+                        </div>
+                    </div>
+
+                    <div class="img-wrapper">
+                        <img src="https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/ABmOoWbVVAWPVOaw/img/fb90b3a4-5c4e-44ce-a9d7-886435e01e45.png"
+                            alt="Excel QA 示例">
+                        <p class="caption">最完美的投喂方式：Excel 两列布局</p>
+                    </div>
+                </div>
+
+                <!-- 7. Other Modes -->
+                <div id="mode-others" class="section">
+                    <h2>🧩 其他模式图鉴</h2>
+
+                    <div class="svg-gallery">
+                        <div class="svg-card">
+                            <img src="presentation-01.06115027.svg" alt="PPT">
+                            <h4>Presentation (PPT)</h4>
+                            <p><strong>注意：</strong> 只能识别文本框里的字。如果是全图 PPT，请开启 OCR 模式。</p>
+                        </div>
+                        <div class="svg-card">
+                            <img src="book-04.594d0d1a.svg" alt="Book">
+                            <h4>Book (书籍)</h4>
+                            <p>适合几百页的长篇小说或教材。按章节大块切分，保持连贯性。</p>
+                        </div>
+                        <div class="svg-card">
+                            <img src="law-01.7070b7b3.svg" alt="Law">
+                            <h4>Laws (法律)</h4>
+                            <p>严谨保留“第一条”、“1.1”等条款编号，绝不乱序。</p>
+                        </div>
+                        <div class="svg-card">
+                            <img src="tag-01.ff996302.svg" alt="Tag">
+                            <h4>Tag (标签)</h4>
+                            <p>不产生回答，专门用来给别的文档打标签（高级玩法）。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Metadata -->
+                <div id="metadata" class="section">
+                    <h2>🏷️ 进阶：元数据过滤漏斗</h2>
+                    <p>为什么要配置元数据？为了让 AI 在海量文档中<strong>“只看该看的”</strong>。</p>
+
+                    <div class="funnel-container">
+                        <p style="margin-bottom:10px; color:#64748b;">用户提问："AX-100 的保修期多久？"</p>
+                        <div class="funnel-layer funnel-1">
+                            1. 全量文档 (10,000 份)
+                        </div>
+                        <div class="funnel-arrow">↓ 过滤: 型号=AX-100</div>
+                        <div class="funnel-layer funnel-2">
+                            2. 命中元数据文档 (50 份)
+                        </div>
+                        <div class="funnel-arrow">↓ 搜索: 保修期</div>
+                        <div class="funnel-layer funnel-3">
+                            3. 最终答案 (1 份)
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <p><strong>操作口诀：</strong> 上传时勾选“自动元数据”，设置字段（如 <code>model_name</code>），描述（如“提取设备型号”）。</p>
+                    </div>
+                </div>
+
+                <!-- 9. Rules -->
+                <div id="rules" class="section">
+                    <h2>📜 文档黄金法则：Garbage In, Garbage Out</h2>
+                    <p>AI 不是魔法师，它只是一个勤奋的阅读者。文档烂，回答必烂。</p>
+
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th width="40%">❌ 错误做法 (垃圾原料)</th>
+                                <th width="40%">✅ 正确做法 (优质原料)</th>
+                                <th width="20%">AI 的反应</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="bad-col">滥用代词<br><small>"它具有防水功能"</small></td>
+                                <td class="good-col">指代明确<br><small>"Model-X 具有防水功能"</small></td>
+                                <td>如果是“它”，切片后 AI 不知道谁防水。</td>
+                            </tr>
+                            <tr>
+                                <td class="bad-col">纯图片/截图<br><small>(无文字说明)</small></td>
+                                <td class="good-col">图文并茂<br><small>(图下加文字描述)</small></td>
+                                <td>AI 看不见纯图片，会直接忽略。</td>
+                            </tr>
+                            <tr>
+                                <td class="bad-col">合并单元格<br><small>(为了好看)</small></td>
+                                <td class="good-col">标准二维表<br><small>(一行一记)</small></td>
+                                <td>合并单元格会导致数据对应关系错乱。</td>
+                            </tr>
+                            <tr>
+                                <td class="bad-col">长篇大论不换行<br><small>(5000字一段)</small></td>
+                                <td class="good-col">短小精悍<br><small>(200-500字一段)</small></td>
+                                <td>太长会超过 AI 记忆上限，导致“失忆”。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section" style="text-align:center; background:#1e293b; color:white;">
+                    <h2>🎓 培训总结</h2>
+                    <p style="color:#cbd5e1;">遵循操作规范，您的 RAG 知识库将成为团队最强大的外脑。</p>
+                    <p>如有疑问，请咨询 AI 项目组。</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Simple interactions
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', e => {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                if (window.innerWidth <= 1024) document.querySelector('.sidebar').classList.remove('active');
+            });
+        });
+
+        // Mobile menu
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('.section').forEach(section => {
+                const top = section.offsetTop;
+                if (scrollY >= top - 200) current = section.getAttribute('id');
+            });
+            if (current) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                let active = document.querySelector(`.nav-item[href='#${current}']`);
+                if (active) active.classList.add('active');
+            }
+        });
+
+        // Show menu toggle on mobile
+        if (window.innerWidth <= 1024) {
+            document.querySelector('.menu-toggle').style.display = 'block';
+        }
+    </script>
+
+</body>
+
+</html>

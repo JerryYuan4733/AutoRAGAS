@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "source": "resource/kb01/faqs记录.xlsx",
+    "chat_id": "e50f05bffc3511f098770242ac150004",
+    "description": "运营知识库测试数据"
+  },
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "question": "公司的试用期是多长时间？",
+      "ground_truth": "公司试用期为3个月，根据表现可提前转正。",
+      "category": "人事政策"
+    },
+    {
+      "id": "tc_002",
+      "question": "如何申请年假？",
+      "ground_truth": "年假需要提前3天在OA系统提交申请，由直属领导审批。",
+      "category": "请假流程"
+    },
+    {
+      "id": "tc_003",
+      "question": "报销流程是怎样的？",
+      "ground_truth": "报销需要在费用发生后7天内提交，附上发票和相关证明材料。",
+      "category": "财务流程"
+    },
+    {
+      "id": "tc_004",
+      "question": "新员工入职需要准备什么材料？",
+      "ground_truth": "新员工入职需要准备身份证、学历证书、离职证明、银行卡信息等材料。",
+      "category": "入职流程"
+    },
+    {
+      "id": "tc_005",
+      "question": "加班如何计算补贴？",
+      "ground_truth": "工作日加班按1.5倍工资计算，周末按2倍，法定节假日按3倍。",
+      "category": "薪酬福利"
+    }
+  ]
+}

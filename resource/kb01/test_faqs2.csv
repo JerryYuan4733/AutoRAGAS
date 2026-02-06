@@ -1,0 +1,11 @@
+question,ground_truth
+"SK 旗下的 EIMS、ESPS 和 ETMS 软件分别需要开放哪些服务器端口？","EIMS 需要开放：8080 (tomcat)、20002 (SMPP)、20003 (SMPP)、40000 (注册)；ESPS 需要开放：8080 (tomcat)、20080 (注册)、20000-21000 (卡端口)；ETMS 需要开放：8080、50000、18088、18089。"
+"如何配置谷歌邮箱以实现 SK 短信转发功能？","1. 登录转发邮箱开启服务；2. 开启两步验证并进入应用专用密码；3. 生成秘钥；4. 在设备页面注册转发邮箱。此外，邮箱需开启 IMAP 服务。"
+"SK 设备模块 EC25-AFX 在注册 ATT 卡时不稳定，该如何解决？","在端口设置 > 基本设置 > 注册类型中修改为『数据网络』，然后激活 MBN（执行命令 AT+QMBNCFG=""DEACTIVATE""），最后保存并重启设备。"
+"EIMS 换了新授权后报错 'failed to init cst server' 无法启动怎么办？","进入数据库执行：use EIMS3; delete from tbConfigure where name = 'updateTime'; 然后退出并重启 EIMS 即可。"
+"黑猫 smscaster 报错 'win error code 31' 且无法读取端口时如何处理？","尝试取消端口勾选并重启软件，若无效则需重新安装黑猫驱动，安装后即可正常读取。"
+"在 ETMS 的 IMEI 列表中，如果需要增加分列设置（修改页面显示条数）应如何操作？","进入目录 /usr/local/tomcat/webapps/etms/WEB-INF/classes/，修改 application.properties 文件中的 pageSize 参数，例如设置为 100,500,5000,10000,50000。"
+"如果 EIMS 页面无法显示验证码，通常是什么原因导致的？","通常是因为 EIMS 所在的服务器磁盘空间已满。解决方法是进入服务器清理冗余数据或日志，释放空间后即可正常显示。"
+"如何修改 ETMS 的网页标题（Title）？","进入 /usr/local/tomcat/webapps/etms/WEB-INF/classes/ 目录，编辑 application.properties 文件，修改其中 system.name 对应的值，然后重启 tomcat 服务。"
+"SK 设备如何通过 AT 指令查询当前模块的 IMEI 号？","在设备的 AT 指令终端输入指令：AT+GSN，执行后即可返回当前模块的 IMEI。"
+"为什么 ESPS 的卡槽显示为红色，代表什么状态？","ESPS 中卡槽显示红色通常表示该位置未检测到 SIM 卡或 SIM 卡注册失败。请检查物理插卡是否到位或尝试更换卡片测试。"

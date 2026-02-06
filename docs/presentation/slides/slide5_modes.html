@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            padding: 20pt;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 28pt;
+            color: #ffe135;
+            margin: 0 0 15pt 0;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15pt;
+            flex: 1;
+        }
+
+        .card {
+            background: #222;
+            border: 1pt solid #444;
+            border-radius: 8pt;
+            padding: 10pt;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .icon-p {
+            font-size: 24pt;
+            margin: 0 0 5pt 0;
+            color: #ffe135;
+        }
+
+        .title-p {
+            font-size: 18pt;
+            color: #00ffff;
+            margin: 0 0 8pt 0;
+            font-weight: bold;
+        }
+
+        .desc-p {
+            font-size: 12pt;
+            color: #ccc;
+            margin: 0;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>核心解析模式 (Chunk Methods)</h1>
+
+    <div class="grid">
+        <div class="card">
+            <p class="icon-p">📄</p>
+            <p class="title-p">通用模式 (General)</p>
+            <p class="desc-p">傻瓜式，按段落切分</p>
+            <p class="desc-p">适用：大多数 Word/PDF</p>
+        </div>
+        <div class="card">
+            <p class="icon-p">❓</p>
+            <p class="title-p">问答模式 (Q&A)</p>
+            <p class="desc-p">猜测问题与答案</p>
+            <p class="desc-p">适用：FAQ Excel/CSV</p>
+        </div>
+        <div class="card">
+            <p class="icon-p">📊</p>
+            <p class="title-p">表格模式 (Table)</p>
+            <p class="desc-p">保留每行表头信息</p>
+            <p class="desc-p">适用：复杂参数表</p>
+        </div>
+        <div class="card">
+            <p class="icon-p">✂️</p>
+            <p class="title-p">手动模式 (Manual)</p>
+            <p class="desc-p">精确控制切分长度</p>
+            <p class="desc-p">适用：高精度需求</p>
+        </div>
+    </div>
+</body>
+
+</html>

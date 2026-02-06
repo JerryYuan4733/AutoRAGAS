@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #f0f0f0;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 48pt;
+            color: #ffe135;
+            margin-bottom: 20pt;
+            text-transform: uppercase;
+            letter-spacing: 5pt;
+        }
+
+        p {
+            font-size: 24pt;
+            color: #ccc;
+        }
+
+        .glow {
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            color: #00ffff;
+        }
+
+        .footer-wrapper {
+            position: absolute;
+            bottom: 40pt;
+        }
+
+        /* Increased to 40pt (~0.55in) */
+        .footer {
+            font-size: 14pt;
+            color: #888;
+            margin: 0;
+        }
+
+        .bg-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 720pt;
+            height: 405pt;
+            z-index: -1;
+            opacity: 0.1;
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-placeholder"></div>
+
+    <h1>Thank You</h1>
+    <p>好的知识库是 <span class="glow">养</span> 出来的</p>
+
+    <div class="footer-wrapper">
+        <p class="footer">RAGFlow Ops Training</p>
+    </div>
+</body>
+
+</html>

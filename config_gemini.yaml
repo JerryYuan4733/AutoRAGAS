@@ -1,0 +1,39 @@
+# RAGFlow + RAGAS 自动化评估配置文件 (Gemini 版本)
+
+# RAGFlow 配置
+ragflow:
+  base_url: "http://172.30.2.29:80"
+  api_key: "ragflow-1MU6k3FaNOqaREG9dK4rvtZSlFykNwxmpf3mHqp11TQ"
+  chat_id: ""
+
+# 数据源配置
+source:
+  excel_path: "resource/kb01/test_faqs.csv"
+  question_variants: 3
+
+# LLM 配置 - 使用 Gemini
+llm:
+  # 切换到 Gemini 提供商
+  provider: "gemini"
+  # Gemini 模型名称
+  model: "gemini-3-flash-preview"
+  # Embedding 模型 (RAGAS 评估仍使用 OpenAI)
+  embedding_model: "text-embedding-3-large"
+  # Gemini API Key (可使用环境变量 GOOGLE_API_KEY)
+  api_key: AIzaSyBYfs-7VqkMofRXKtQlH-vBsDzS_-BcFTg
+
+# 输出配置
+output:
+  dir: "./reports"
+  formats:
+    - console
+    - json
+    - html
+    - md
+
+# 执行配置
+execution:
+  max_retries: 3
+  retry_delay: 1.0
+  timeout: 60
+  max_concurrency: 5

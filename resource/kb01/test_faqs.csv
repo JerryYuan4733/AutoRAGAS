@@ -1,0 +1,2 @@
+question,ground_truth
+"SK 旗下的 EIMS、ESPS 和 ETMS 软件分别需要开放哪些服务器端口？","EIMS 需要开放：8080 (tomcat)、20002 (SMPP)、20003 (SMPP)、40000 (注册)；ESPS 需要开放：8080 (tomcat)、20080 (注册)、20000-21000 (卡端口)；ETMS 需要开放：8080、50000、18088、18089。"

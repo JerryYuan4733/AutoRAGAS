@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            padding: 40pt;
+            box-sizing: border-box;
+            justify-content: center;
+        }
+
+        .title-wrapper {
+            border-bottom: 2pt solid #444;
+            padding-bottom: 20pt;
+            margin-bottom: 30pt;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32pt;
+            color: #ffe135;
+            margin: 0;
+        }
+
+        .list-container {
+            display: flex;
+            gap: 40pt;
+            justify-content: center;
+        }
+
+        .item {
+            flex: 1;
+            background: #222;
+            padding: 20pt;
+            border-radius: 10pt;
+            border-left: 5pt solid #00ffff;
+        }
+
+        h2 {
+            color: #00ffff;
+            font-size: 20pt;
+            margin: 0 0 10pt 0;
+        }
+
+        .text-p {
+            font-size: 16pt;
+            margin: 0;
+            line-height: 1.5;
+            color: #ccc;
+        }
+
+        .icon-p {
+            font-size: 30pt;
+            margin: 0 0 10pt 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title-wrapper">
+        <h1>日常维护清单</h1>
+    </div>
+
+    <div class="list-container">
+        <div class="item">
+            <p class="icon-p">🔄</p>
+            <h2>定期更新</h2>
+            <p class="text-p">政策变了，第一时间<b>删除旧文件</b>，上传新文件。</p>
+            <p class="text-p">不要留着旧的误导 AI。</p>
+        </div>
+
+        <div class="item">
+            <p class="icon-p">📝</p>
+            <h2>查看日志</h2>
+            <p class="text-p">定期看看用户都问了啥，哪些低置信度问题。</p>
+            <p class="text-p"><b>针对性补充知识</b>。</p>
+        </div>
+    </div>
+</body>
+
+</html>

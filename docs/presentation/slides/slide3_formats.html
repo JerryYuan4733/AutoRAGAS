@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            padding: 30pt;
+            box-sizing: border-box;
+        }
+
+        .title-div {
+            border-bottom: 2pt solid #00ffff;
+            padding-bottom: 10pt;
+            width: 100%;
+            margin-bottom: 20pt;
+        }
+
+        h1 {
+            font-size: 28pt;
+            color: #ffe135;
+            margin: 0;
+        }
+
+        /* Table Styling */
+        .table-container {
+            width: 100%;
+        }
+
+        .header-row {
+            display: flex;
+            background: #333;
+            padding: 10pt;
+            border-bottom: 2pt solid #ffe135;
+        }
+
+        .row {
+            display: flex;
+            padding: 8pt 10pt;
+            border-bottom: 1pt solid #444;
+            align-items: center;
+        }
+
+        /* Columns */
+        .col-1 {
+            width: 25%;
+        }
+
+        .col-2 {
+            width: 25%;
+        }
+
+        .col-3 {
+            width: 20%;
+        }
+
+        .col-4 {
+            width: 30%;
+        }
+
+        .col-1 p {
+            color: #00ffff;
+            font-weight: bold;
+            margin: 0;
+            font-size: 12pt;
+        }
+
+        .col-2 p {
+            color: #f0f0f0;
+            margin: 0;
+            font-size: 12pt;
+        }
+
+        .col-3 p {
+            color: #ffe135;
+            margin: 0;
+            font-size: 12pt;
+        }
+
+        .col-4 p {
+            color: #ccc;
+            font-size: 11pt;
+            margin: 0;
+        }
+
+        .header-p {
+            font-weight: bold;
+            font-size: 14pt;
+            color: #ffe135;
+            margin: 0;
+        }
+
+        .row:nth-child(even) {
+            background: #222;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title-div">
+        <h1>支持的文档格式速查</h1>
+    </div>
+
+    <div class="table-container">
+        <div class="header-row">
+            <div class="col-1">
+                <p class="header-p">文件格式</p>
+            </div>
+            <div class="col-2">
+                <p class="header-p">模式 (EN)</p>
+            </div>
+            <div class="col-3">
+                <p class="header-p">模式 (CN)</p>
+            </div>
+            <div class="col-4">
+                <p class="header-p">适用场景</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-1">
+                <p>.xlsx, .csv</p>
+            </div>
+            <div class="col-2">
+                <p>Q&A</p>
+            </div>
+            <div class="col-3">
+                <p>问答模式</p>
+            </div>
+            <div class="col-4">
+                <p>⭐首选！整理好的问答对</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-1">
+                <p>.docx, .pdf</p>
+            </div>
+            <div class="col-2">
+                <p>General</p>
+            </div>
+            <div class="col-3">
+                <p>通用模式</p>
+            </div>
+            <div class="col-4">
+                <p>规章制度、介绍文档</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-1">
+                <p>.xlsx, .csv</p>
+            </div>
+            <div class="col-2">
+                <p>Table</p>
+            </div>
+            <div class="col-3">
+                <p>表格模式</p>
+            </div>
+            <div class="col-4">
+                <p>复杂的参数表、价格表</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-1">
+                <p>.pdf</p>
+            </div>
+            <div class="col-2">
+                <p>Manual</p>
+            </div>
+            <div class="col-3">
+                <p>手动模式</p>
+            </div>
+            <div class="col-4">
+                <p>需精确控制切分的文档</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-1">
+                <p>.pptx</p>
+            </div>
+            <div class="col-2">
+                <p>Presentation</p>
+            </div>
+            <div class="col-3">
+                <p>PPT模式</p>
+            </div>
+            <div class="col-4">
+                <p>公司演示文稿</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

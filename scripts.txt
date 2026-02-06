@@ -1,0 +1,1 @@
+python -m src evaluate --config config.yaml --chat-id e50f05bffc3511f098770242ac150004  --file .\resource\kb01\test_faqs2.csv

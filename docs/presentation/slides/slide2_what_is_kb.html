@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        html {
+            background: #ffffff;
+        }
+
+        body {
+            width: 720pt;
+            height: 405pt;
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            display: flex;
+            color: #f0f0f0;
+        }
+
+        .left {
+            width: 40%;
+            padding: 40pt;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #222;
+            position: relative;
+        }
+
+        /* H1 border is not supported on text tags, move to wrapper if needed. using left-border on div */
+        .title-wrapper {
+            border-left: 5pt solid #00ffff;
+            padding-left: 15pt;
+            margin-bottom: 20pt;
+        }
+
+        h1 {
+            font-size: 32pt;
+            color: #ffe135;
+            margin: 0;
+        }
+
+        p {
+            font-size: 18pt;
+            line-height: 1.5;
+            margin-bottom: 15pt;
+        }
+
+        .highlight {
+            color: #00ffff;
+            font-weight: bold;
+        }
+
+        /* Image placeholder */
+        .img-placeholder {
+            width: 380pt;
+            height: 280pt;
+            border: 2pt solid #ffe135;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #333;
+        }
+
+        .img-text {
+            color: #888;
+            font-size: 14pt;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="left">
+        <div class="title-wrapper">
+            <h1>什么是知识库？</h1>
+        </div>
+        <p>想象一下，知识库就像是 AI 的<span class="highlight">“外挂大脑”</span>。</p>
+        <p>虽然 ChatGPT 很博学，但它不懂我们公司的具体业务。</p>
+        <p>通过 <b>RAGFlow</b>，我们把文档“喂”给 AI，让它先“翻书”再回答。</p>
+    </div>
+    <div class="right">
+        <div class="img-placeholder">
+            <p class="img-text">Concept Image Placeholder</p>
+        </div>
+    </div>
+</body>
+
+</html>

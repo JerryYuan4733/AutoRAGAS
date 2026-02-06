@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI DataAgent 产品培训材料</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #2563eb;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --gradient-1: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            --gradient-2: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .date {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section */
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: var(--gradient-2);
+            border-radius: 3px;
+        }
+
+        .section h3 {
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            color: var(--text-primary);
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section li {
+            padding: 10px 0 10px 30px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .section li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: #e0f2fe;
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+            margin-top: 25px;
+        }
+
+        .step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .step-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        /* Example Box */
+        .example-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .example-box .label {
+            display: inline-block;
+            background: var(--accent-green);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .example-box .query {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .warning-box .label {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        /* Image Container */
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: #f0f9ff;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .code-block .comment {
+            color: #6a737d;
+        }
+
+        .code-block .keyword {
+            color: #ff7b72;
+        }
+
+        .code-block .string {
+            color: #a5d6ff;
+        }
+
+        /* Sidebar Navigation */
+        .page-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            padding: 20px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-header {
+            padding: 20px 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .sidebar-header h2 {
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .sidebar-header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+            margin: 8px 0 0;
+        }
+
+        .nav-section {
+            padding: 10px 0;
+        }
+
+        .nav-section-title {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 25px 8px;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-left-color: var(--primary-light);
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #fff;
+            border-left-color: var(--primary);
+            font-weight: 500;
+        }
+
+        .nav-item .nav-icon {
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        .nav-item .nav-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-right: 10px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 40px 40px 40px;
+        }
+
+        /* Toggle Button for Mobile */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            z-index: 1001;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 999;
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Toggle Button -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="page-wrapper">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🤖 AI DataAgent</h2>
+                <p>产品培训导航</p>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">基础介绍</div>
+                <a class="nav-item active" href="#section-trend"><span class="nav-number">01</span>行业趋势与应用</a>
+                <a class="nav-item" href="#section-intro"><span class="nav-number">02</span>产品简介</a>
+                <a class="nav-item" href="#section-features"><span class="nav-number">03</span>核心功能详解</a>
+                <a class="nav-item" href="#section-interface"><span class="nav-number">04</span>产品界面预览</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">使用指南</div>
+                <a class="nav-item" href="#section-scope"><span class="nav-number">05</span>产品能力范围</a>
+                <a class="nav-item" href="#section-flow"><span class="nav-number">06</span>数据分析流程</a>
+                <a class="nav-item" href="#section-conditions"><span class="nav-number">07</span>限定条件说明</a>
+                <a class="nav-item" href="#section-steps"><span class="nav-number">08</span>使用步骤</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">场景案例</div>
+                <a class="nav-item" href="#section-cases"><span class="nav-number">09</span>提问场景案例</a>
+                <a class="nav-item" href="#section-device"><span class="nav-number">10</span>设备分析场景</a>
+                <a class="nav-item" href="#section-performance"><span class="nav-number">11</span>业绩组成分析</a>
+                <a class="nav-item" href="#section-change"><span class="nav-number">12</span>业绩变化分析</a>
+                <a class="nav-item" href="#section-supplier"><span class="nav-number">13</span>客户变化分析</a>
+                <a class="nav-item" href="#section-sms"><span class="nav-number">14</span>短信/语音市场</a>
+                <a class="nav-item" href="#section-push"><span class="nav-number">15</span>数据推送订阅</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">客户分析</div>
+                <a class="nav-item" href="#section-customer"><span class="nav-number">16</span>客户类型分析</a>
+                <a class="nav-item" href="#section-churn"><span class="nav-number">17</span>客户流失预警</a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">更多</div>
+                <a class="nav-item" href="#section-tips"><span class="nav-number">18</span>使用技巧</a>
+                <a class="nav-item" href="#section-faq"><span class="nav-number">19</span>常见问题FAQ</a>
+                <a class="nav-item" href="#section-summary"><span class="nav-number">20</span>培训总结</a>
+                <a class="nav-item" href="#section-roadmap"><span class="nav-number">21</span>产品规划路线</a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Header -->
+                <div class="header">
+                    <h1>🤖 AI DataAgent 产品培训</h1>
+                    <p class="subtitle">天一泓智能数据分析助手 · 业务部门培训材料</p>
+                    <p class="date">培训日期：2026年2月3日</p>
+                </div>
+
+
+                <!-- 行业趋势与应用 -->
+                <div class="section" id="section-trend">
+                    <h2>AI数据分析产品：行业趋势与应用场景</h2>
+
+                    <h3>📈 行业发展趋势</h3>
+                    <p>随着大语言模型（LLM）技术的快速发展，AI数据分析产品正在重塑企业数据分析的方式：</p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="icon">🚀</div>
+                            <h4>市场规模快速增长</h4>
+                            <p>全球AI数据分析市场预计2026年将达到500亿美元，年复合增长率超过30%</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🎯</div>
+                            <h4>降低技术门槛</h4>
+                            <p>自然语言交互让非技术人员也能进行复杂数据分析，提升全员数据驱动能力</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">⚡</div>
+                            <h4>分析效率提升10倍</h4>
+                            <p>从传统的"提需求-开发-等待"到即问即答，数据分析周期从数天缩短至数分钟</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🔮</div>
+                            <h4>智能化自动化</h4>
+                            <p>AI自动理解意图、生成执行计划、优化查询策略，实现端到端智能分析</p>
+                        </div>
+                    </div>
+
+                    <h3>🌍 典型应用场景</h3>
+                    <p>AI数据分析产品已在多个行业和场景中得到广泛应用：</p>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>应用领域</th>
+                                    <th>典型场景</th>
+                                    <th>价值体现</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>销售业绩分析</strong></td>
+                                    <td>团队业绩对比、个人销售趋势、区域销售分布</td>
+                                    <td>快速定位业绩问题，优化销售策略</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>财务数据分析</strong></td>
+                                    <td>成本结构分析、利润率监控、异常费用诊断</td>
+                                    <td>实时财务洞察，降低分析成本80%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>运营数据监控</strong></td>
+                                    <td>库存周转分析、供应链效率、订单履约率</td>
+                                    <td>及时发现运营瓶颈，提升运营效率</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>客户行为分析</strong></td>
+                                    <td>客户留存率、购买偏好、流失预警</td>
+                                    <td>精准客户画像，提升客户价值</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>产品性能分析</strong></td>
+                                    <td>产品销量对比、市场占有率、SKU优化</td>
+                                    <td>数据驱动产品决策，优化产品组合</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>💡 技术演进与未来方向</h3>
+                    <ul>
+                        <li><strong>从BI到AI：</strong>传统BI工具需要预定义报表，AI数据分析支持自由探索式分析</li>
+                        <li><strong>多模态分析：</strong>不仅支持文本查询，还将支持语音输入、图表识别等多种交互方式</li>
+                        <li><strong>预测性分析：</strong>从描述性分析向预测性、处方性分析演进，提供业务建议</li>
+                        <li><strong>自主学习：</strong>系统不断学习企业数据特征和业务逻辑，分析准确度持续提升</li>
+                        <li><strong>协同智能：</strong>AI助手与业务专家协同工作，形成人机协作的分析新模式</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <span class="label">🎯 战略价值</span>
+                        <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>企业数字化转型的关键能力：</strong></p>
+                        <ul>
+                            <li>赋能业务人员自主数据分析，减少对技术团队的依赖</li>
+                            <li>缩短从数据到决策的链路，提升企业响应速度</li>
+                            <li>释放数据分析师和开发人员的时间，聚焦更高价值工作</li>
+                            <li>建立数据驱动文化，让每个员工都能成为"数据分析师"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 产品简介 -->
+                <div class="section" id="section-intro">
+                    <h2>产品简介</h2>
+                    <p>AI
+                        DataAgent（智能数据分析代理）是基于大语言模型（LLM）的新一代数据分析工具。它允许业务人员使用<strong>自然语言</strong>直接与数据库对话，无需编写SQL代码，即可完成复杂的数据查询、分析与可视化。
+                    </p>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="icon">💬</div>
+                            <h4>自然语言交互</h4>
+                            <p>像与同事聊天一样提问，系统自动理解您的意图并执行分析</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">🧠</div>
+                            <h4>智能执行计划</h4>
+                            <p>AI自动拆解复杂问题，制定分步执行计划，透明可追溯</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">⚡</div>
+                            <h4>自动SQL生成</h4>
+                            <p>根据您的问题自动生成SQL查询，无需技术背景</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="icon">📊</div>
+                            <h4>数据可视化</h4>
+                            <p>自动生成图表和可视化报表，让数据一目了然</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 核心功能 -->
+                <div class="section" id="section-features">
+                    <h2>核心功能详解</h2>
+
+                    <h3>1. Agent上下文压缩工具</h3>
+                    <p>系统会自动压缩历史对话上下文，保持长对话的连贯性，同时优化性能。</p>
+
+                    <h3>2. Agent下文理解工具</h3>
+                    <p>深度理解用户意图，支持多轮对话，能够根据上下文推断用户真正需要的数据。</p>
+
+                    <h3>3. 执行计划生成</h3>
+                    <p>对于复杂问题，系统会自动生成执行计划，例如：</p>
+                    <div class="code-block">
+                        <span class="comment">📋 执行计划</span><br>
+                        1. 查询DBU厂家9月份各产品型号的详细销量数据<br>
+                        2. 对比9月与"正常月份（如12月）"的数据差异<br>
+                        3. 找出利润率异常的根本原因
+                    </div>
+
+                    <h3>4. SQL Agent 智能查询</h3>
+                    <p>系统会根据您的需求自动生成并执行SQL查询，获取精准数据。</p>
+
+                    <h3>5. 数据可视化生成</h3>
+                    <p>数据获取完成后，系统可以自动生成可视化图表，帮助您快速洞察数据趋势。</p>
+                </div>
+
+                <!-- 产品界面 -->
+                <div class="section" id="section-interface">
+                    <h2>产品界面预览</h2>
+                    <div class="image-container">
+                        <img src="uploaded_media_1769992662702.png" alt="DataAgent 产品界面" />
+                        <p class="image-caption">图：DataAgent 产品主界面，展示了问题分析、执行计划和执行过程</p>
+                    </div>
+
+                    <div class="image-container">
+                        <img src="uploaded_media_1769993823472.png" alt="DataAgent 分析流程" />
+                        <p class="image-caption">图：DataAgent 完整分析流程示例，展示从问题到结果的全过程</p>
+                    </div>
+
+                    <h3>界面说明</h3>
+                    <ul>
+                        <li><strong>左侧边栏</strong>：历史对话记录和常用查询快捷入口</li>
+                        <li><strong>主对话区域</strong>：与AI进行自然语言对话的区域</li>
+                        <li><strong>执行过程展示</strong>：透明展示AI的思考过程、执行计划和SQL执行详情</li>
+                        <li><strong>结果可视化</strong>：数据结果和图表展示区域</li>
+                    </ul>
+                </div>
+
+                <!-- 产品能力范围 -->
+                <div class="section" id="section-scope">
+                    <h2>产品能力范围</h2>
+                    <p>当前产品已具备的能力：</p>
+
+
+
+                    <h3>⚠️ 计算口径说明</h3>
+                    <div class="warning-box">
+                        <span class="label">重要提示</span>
+                        <ul>
+                            <li><strong>汇率计算差异：</strong>财务月度业绩结算以月平均汇率去统计，AI智能体是以每天实时汇率去换算</li>
+                            <li><strong>费用扣除差异：</strong>财务月度业绩结算会扣除代理商、星推官、赠送以及测试等其他扣除项费用，AI智能体未扣除</li>
+                            <li><strong>历史数据限制：</strong>数据中心建设从2024年7月左右落地，2024年7月前的数据维度信息可能存在缺失，部分维度为后续添加，计算口径无法和财务数据保持完全一致
+                            </li>
+                        </ul>
+                    </div>
+
+
+                </div>
+
+                <!-- 数据分析流程 -->
+                <div class="section" id="section-flow">
+                    <h2>数据分析流程详解</h2>
+                    <p>AI DataAgent 的分析过程分为以下几个阶段：</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>🎯 问题理解与意图识别</h4>
+                                <p>AI首先理解您的问题，识别查询意图、时间范围、分析维度等关键信息</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>📋 执行计划生成</h4>
+                                <p>系统自动拆解复杂问题，生成分步执行计划。例如：<br>
+                                    → 查询目标时间段的详细数据<br>
+                                    → 对比基准时间段的数据差异<br>
+                                    → 找出异常的根本原因</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>🔍 SQL智能生成与执行</h4>
+                                <p>根据执行计划自动生成SQL查询语句，调用工具执行查询并获取数据</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>📊 结果分析与可视化</h4>
+                                <p>对查询结果进行分析，生成可视化图表和分析报告</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>💡 洞察总结与建议</h4>
+                                <p>基于数据分析结果，给出业务洞察和改进建议</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 限定条件说明 -->
+                <div class="section" id="section-conditions">
+                    <h2>限定条件说明</h2>
+                    <p>为获得最佳分析效果，请在提问时注意以下限定条件：</p>
+
+                    <h3>📅 时间范围限定</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>限定类型</th>
+                                    <th>说明</th>
+                                    <th>示例</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>具体月份</td>
+                                    <td>指定某年某月的数据</td>
+                                    <td>"2025年9月份"、"上个月"</td>
+                                </tr>
+                                <tr>
+                                    <td>季度范围</td>
+                                    <td>按季度查询</td>
+                                    <td>"2025年Q4"、"第四季度"</td>
+                                </tr>
+                                <tr>
+                                    <td>年度数据</td>
+                                    <td>全年汇总</td>
+                                    <td>"2025年全年"、"今年"</td>
+                                </tr>
+                                <tr>
+                                    <td>自定义范围</td>
+                                    <td>灵活指定时间段</td>
+                                    <td>"从2025-01到2025-06"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>👥 组织维度限定</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>维度</th>
+                                    <th>说明</th>
+                                    <th>示例</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>部门</td>
+                                    <td>按部门筛选</td>
+                                    <td>"销售部"、"终端供应链"</td>
+                                </tr>
+                                <tr>
+                                    <td>团队</td>
+                                    <td>按团队筛选</td>
+                                    <td>"火狐队"、"雪豹队"</td>
+                                </tr>
+                                <tr>
+                                    <td>个人</td>
+                                    <td>按销售人员</td>
+                                    <td>"张三的业绩"</td>
+                                </tr>
+                                <tr>
+                                    <td>厂家</td>
+                                    <td>按供应商/厂家</td>
+                                    <td>"DBU厂家"、"各大厂"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>📦 业务维度限定</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>维度</th>
+                                    <th>说明</th>
+                                    <th>示例</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>产品名</td>
+                                    <td>按产品分类</td>
+                                    <td>"SK"、"惠通"</td>
+                                </tr>
+                                <tr>
+                                    <td>产品型号</td>
+                                    <td>具体产品</td>
+                                    <td>"1000212"</td>
+                                </tr>
+                                <tr>
+                                    <td>客户类型</td>
+                                    <td>按客户分类</td>
+                                    <td>"合作客户"、"新客户"、"成熟客户"、"活跃客户"、"流失客户"</td>
+                                </tr>
+                                <tr>
+                                    <td>国家方向</td>
+                                    <td>按销售国家</td>
+                                    <td>"美国"、"印度"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>📈 指标维度限定</h3>
+                    <ul>
+                        <li><strong>销售额</strong>：金额、成本、利润、毛利率</li>
+                        <li><strong>数量</strong>：销量、订单数、客户数</li>
+                        <li><strong>达成率</strong>：目标达成率、同比、环比</li>
+                        <li><strong>排名</strong>：TOP N、排行榜</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <span class="label">💡 提问示例</span>
+                        <p style="color: var(--text-primary); margin-bottom: 10px;">综合多个限定条件的完整提问：</p>
+                        <p class="query" style="color: var(--accent-green);">
+                            "分析2025年9月份各大厂家的产品销量对应的合规及整体低端系利润，按比例按分析排行出来"</p>
+                        <p style="margin-top: 15px; color: var(--text-secondary);">✓ 包含时间范围（2025年9月）<br>✓
+                            包含组织维度（各大厂家）<br>✓
+                            包含业务指标（销量、利润、比例）<br>✓ 包含输出要求（排行）</p>
+                    </div>
+                </div>
+
+                <!-- 使用步骤 -->
+                <div class="section" id="section-steps">
+                    <h2>使用步骤</h2>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>打开产品</h4>
+                                <p>访问产品链接或在工作台中点击"终端供应链AI助手"进入系统</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>输入您的问题</h4>
+                                <p>在输入框中用自然语言描述您想要查询的数据，例如："请分析今年总销量情况"、"9月份利润率为什么下降了？"</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>查看执行计划</h4>
+                                <p>系统会展示"思路思考"和"执行计划"，让您了解AI将如何分析您的问题</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>等待执行完成</h4>
+                                <p>系统自动执行SQL查询、获取数据、生成分析结果。您可以在"执行过程"中看到每一步的进度</p>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>获取结果</h4>
+                                <p>查看AI生成的分析报告、数据表格和可视化图表。如需进一步分析，可继续追问</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 常用查询示例 -->
+                <div class="section" id="section-cases">
+                    <h2>管理者提问场景案例</h2>
+                    <p>以下是一些典型的业务分析场景，您可以参考这些示例来构建自己的提问：</p>
+
+                    <h3>📊 场景一：团队业务综合分析</h3>
+                    <div class="example-box">
+                        <span class="label">业务员业绩分析</span>
+                        <p class="query">"分析飞虎队在2025年Q1每个业务在短信、语音、设备三个方面的R端业绩情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>每个业务每月业绩明细、业绩组成、短信/语音具体国家业绩组成、设备发货国家情况、供应商变化情况（新增/流失国家供应商、年度利润变化等）
+                        </p>
+                    </div>
+
+                    <h3>📦 场景二：设备发货分析</h3>
+                    <div class="example-box">
+                        <span class="label">设备业绩分析</span>
+                        <p class="query">"分析飞虎队2025年的设备发货情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>每个业务每月设备业绩明细及变化、发货国家分布、国家占比情况、型号占比情况
+                        </p>
+                    </div>
+
+                    <h3>🔄 场景三：业务员对比分析</h3>
+                    <div class="example-box">
+                        <span class="label">人员对比</span>
+                        <p class="query">"分析张三和李四在2025年Q1的业绩对比情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>短信/语音/设备三维度R端业绩组成与变化、供应商组成、现有/新增合作客户、成熟客户数、成熟方向、新增国家方向等对比
+                        </p>
+                    </div>
+
+                    <h3>👥 场景四：团队间对比分析</h3>
+                    <div class="example-box">
+                        <span class="label">团队对比</span>
+                        <p class="query">"帮忙分析飞虎队对比黑马队在2025年1月的业绩情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>现有/新增国家方向、业绩组成与占比、现有/新增合作供应商、现有/新增活跃客户、成熟方向情况、业务员水平对比等
+                        </p>
+                    </div>
+
+                    <h3>🏢 场景五：部门整体表现分析</h3>
+                    <div class="example-box">
+                        <span class="label">部门占比</span>
+                        <p class="query">"帮忙分析飞虎队在终端供应链部2025年Q1的业绩表现情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>团队在部门整体占比、短信/语音/设备各业务占比、业绩完成情况、与其他团队数据对比
+                        </p>
+                    </div>
+
+                    <h3>👤 场景六：个人多维度分析</h3>
+                    <div class="example-box">
+                        <span class="label">个人综合</span>
+                        <p class="query">"分析飞虎队张三在2025年1月的业绩情况、客户情况、方向情况"</p>
+                        <p style="margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem;">
+                            <strong>可深入分析：</strong>个人业绩明细、客户构成、业务方向分布、同比环比变化等
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 业务员视角提问场景 -->
+                <div class="section" id="section-device">
+                    <h2>📱 业务员视角：设备分析提问场景</h2>
+                    <p>以下是业务员在日常工作中针对设备销售业务的典型提问场景：</p>
+
+                    <h3>🔧 设备销售业绩分析</h3>
+                    <div class="example-box">
+                        <span class="label">基础查询</span>
+                        <p class="query">"我2025年1月的设备销售业绩是多少？包括销量、营收和利润"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">趋势分析</span>
+                        <p class="query">"帮我分析一下我2025年上半年每月的设备销售趋势，哪个月表现最好？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">对比分析</span>
+                        <p class="query">"我2025年Q1的设备销售和去年Q1相比有什么变化？增长还是下降了？"</p>
+                    </div>
+
+                    <h3>📊 设备型号分析</h3>
+                    <div class="example-box">
+                        <span class="label">型号排名</span>
+                        <p class="query">"2025年1月我卖出的设备中，哪些型号销量最高？TOP5是什么？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">利润分析</span>
+                        <p class="query">"我销售的设备型号中，哪些型号的利润率最高？哪些需要关注？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">厂家分析</span>
+                        <p class="query">"我2025年设备销售中，各厂家的占比情况如何？SK、惠通、DBL哪家贡献最大？"</p>
+                    </div>
+
+                    <h3>🌍 设备发货区域分析</h3>
+                    <div class="example-box">
+                        <span class="label">区域分布</span>
+                        <p class="query">"我2025年设备发货的国家分布情况怎样？主要集中在哪些国家？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">新市场开拓</span>
+                        <p class="query">"今年我新开拓了哪些国家的设备销售市场？业绩贡献如何？"</p>
+                    </div>
+                </div>
+
+                <!-- 业绩组成分析 -->
+                <div class="section" id="section-performance">
+                    <h2>📊 业务员视角：业绩组成分析提问场景</h2>
+                    <p>帮助业务员了解自己的业绩构成，发现增长机会和风险点：</p>
+
+                    <h3>💰 整体业绩构成</h3>
+                    <div class="example-box">
+                        <span class="label">业务占比</span>
+                        <p class="query">"我2025年1月的业绩中，短信、语音、设备三块业务各占多少比例？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">利润构成</span>
+                        <p class="query">"我的利润主要来自哪块业务？设备、短信还是语音贡献最大？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">营收vs利润</span>
+                        <p class="query">"分析我各业务线的营收占比和利润占比，哪个业务利润率最高？"</p>
+                    </div>
+
+                    <h3>📦 产品维度构成</h3>
+                    <div class="example-box">
+                        <span class="label">厂家构成</span>
+                        <p class="query">"我2025年Q1的业绩中，各厂家贡献占比是怎样的？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">型号构成</span>
+                        <p class="query">"我的设备销售业绩中，TOP10型号贡献了多少比例？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">国家构成</span>
+                        <p class="query">"我的业绩按国家分布，TOP5国家贡献了多少？其他国家占比多少？"</p>
+                    </div>
+
+                    <h3>👥 客户维度构成</h3>
+                    <div class="example-box">
+                        <span class="label">客户集中度</span>
+                        <p class="query">"我的业绩有多集中？TOP3客户贡献了多少比例？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">新老客户占比</span>
+                        <p class="query">"我的业绩中，新客户和老客户各贡献了多少？占比情况如何？"</p>
+                    </div>
+                </div>
+
+                <!-- 业绩变化分析 -->
+                <div class="section" id="section-change">
+                    <h2>📈 业务员视角：业绩变化分析提问场景（同比/环比）</h2>
+                    <p>通过同比环比分析，帮助业务员发现业绩变化趋势和异常：</p>
+
+                    <h3>📅 环比分析（月度变化）</h3>
+                    <div class="example-box">
+                        <span class="label">整体环比</span>
+                        <p class="query">"我2025年1月的业绩比去年12月是增长还是下降了？变化多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">分业务环比</span>
+                        <p class="query">"我本月的短信、语音、设备业绩分别比上月变化了多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">增速分析</span>
+                        <p class="query">"我最近3个月的业绩增长率分别是多少？增速是加快还是放缓？"</p>
+                    </div>
+
+                    <h3>📆 同比分析（年度对比）</h3>
+                    <div class="example-box">
+                        <span class="label">年度同比</span>
+                        <p class="query">"我2025年1月业绩和2024年1月同比情况怎样？增长率多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">季度同比</span>
+                        <p class="query">"我2025年Q1和2024年Q1相比，各业务线的同比增长情况如何？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">累计同比</span>
+                        <p class="query">"2025年至今我的累计业绩和去年同期相比，增长了多少？"</p>
+                    </div>
+
+                    <h3>🔍 变化原因分析</h3>
+                    <div class="example-box">
+                        <span class="label">增量来源</span>
+                        <p class="query">"我本月业绩增长主要来自哪里？是新客户还是老客户贡献的？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">下降原因</span>
+                        <p class="query">"我本月设备业绩下降了20%，主要是哪些厂家或型号减少了？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">波动分析</span>
+                        <p class="query">"我过去6个月业绩波动比较大，哪些月份异常？原因是什么？"</p>
+                    </div>
+                </div>
+
+                <!-- 客户变化分析 -->
+                <div class="section" id="section-supplier">
+                    <h2>👥 业务员视角：供应商变化分析提问场景</h2>
+                    <p>监控供应商合作情况，及时发现供应商层面的业务变化：</p>
+
+                    <h3>📊 客户业绩变化</h3>
+                    <div class="example-box">
+                        <span class="label">客户（供应商）排名变化</span>
+                        <p class="query">"我合作的客户（供应商）业绩排名和上月相比有什么变化？哪些上升哪些下降？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户（供应商）同比变化</span>
+                        <p class="query">"我各客户（供应商）今年业绩和去年同期相比，增长最多和下降最多的分别是？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户（供应商）占比变化</span>
+                        <p class="query">"TOP3客户（供应商）在我业绩中的占比今年和去年相比是上升还是下降了？"</p>
+                    </div>
+
+                    <h3>🆕 客户新增/流失</h3>
+                    <div class="example-box">
+                        <span class="label">新增客户（供应商）</span>
+                        <p class="query">"今年我新开发了哪些客户（供应商）？累计贡献了多少业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">流失客户（供应商）</span>
+                        <p class="query">"有哪些去年有业绩但今年没有的客户（供应商）？流失了多少业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">合作深度</span>
+                        <p class="query">"我和各客户的合作深度如何？哪些客户的业务类型覆盖最广？"</p>
+                    </div>
+
+                    <h3>🔄 客户业务变化</h3>
+                    <div class="example-box">
+                        <span class="label">业务类型变化</span>
+                        <p class="query">"我的TOP10客户（供应商）在业务类型上和上月相比有什么变化？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户增量来源</span>
+                        <p class="query">"这个月新增业绩主要来自哪些客户（供应商）？新客户还是老客户贡献更多？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户下单频率</span>
+                        <p class="query">"我的活跃客户（供应商）下单频率和之前相比有变化吗？"</p>
+                    </div>
+                </div>
+
+                <!-- 短信语音市场变化 -->
+                <div class="section" id="section-sms">
+                    <h2>📱 业务员视角：短信/语音市场变化分析提问场景</h2>
+                    <p>分析短信和语音业务的市场变化趋势，指导业务方向调整：</p>
+
+                    <h3>📨 短信业务分析</h3>
+                    <div class="example-box">
+                        <span class="label">短信趋势</span>
+                        <p class="query">"我的短信业务过去6个月的趋势怎样？是增长还是下降？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">国家变化</span>
+                        <p class="query">"我的短信业务在各国家的表现如何？哪些国家增长最快？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">同比分析</span>
+                        <p class="query">"我2025年1月短信业绩和去年同期相比变化多少？主要变化在哪些国家？"</p>
+                    </div>
+
+                    <h3>📞 语音业务分析</h3>
+                    <div class="example-box">
+                        <span class="label">语音趋势</span>
+                        <p class="query">"我的语音业务最近半年趋势如何？各月业绩和利润分别是多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">语音国家分布</span>
+                        <p class="query">"我的语音业务主要集中在哪些国家？TOP5国家贡献占比多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">语音同比</span>
+                        <p class="query">"我的语音业务今年和去年相比整体增长还是下降了？变化多少？"</p>
+                    </div>
+
+                    <h3>🌍 市场结构变化</h3>
+                    <div class="example-box">
+                        <span class="label">新增市场</span>
+                        <p class="query">"今年我新开拓了哪些短信/语音市场（国家）？业绩贡献如何？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">流失市场</span>
+                        <p class="query">"有哪些国家的短信/语音业务今年减少或消失了？流失原因分析"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">业务比例变化</span>
+                        <p class="query">"短信和语音在我整体业绩中的占比，今年和去年相比有什么变化？"</p>
+                    </div>
+                </div>
+
+                <!-- 推送订阅分析 -->
+                <div class="section" id="section-push">
+                    <h2>🔔 业务员视角：数据推送与订阅提问场景（待开发）</h2>
+                    <p>设置个性化数据推送，让AI智能体主动为您推送关键业务信息：</p>
+
+                    <h3>📅 定时推送需求</h3>
+                    <div class="example-box">
+                        <span class="label">日报推送</span>
+                        <p class="query">"帮我设置每天早上推送昨日业绩数据，包括营收、利润和客户订单数"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">周报推送</span>
+                        <p class="query">"设置每周一推送上周业绩周报，包含环比变化和TOP客户情况"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">月报推送</span>
+                        <p class="query">"每月初推送上月业绩月报，包含同比分析和各业务线表现"</p>
+                    </div>
+
+                    <h3>⚠️ 预警推送需求</h3>
+                    <div class="example-box">
+                        <span class="label">业绩预警</span>
+                        <p class="query">"当我的日业绩低于平均水平50%时，及时给我推送预警提醒"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户预警</span>
+                        <p class="query">"设置客户流失预警：当大客户连续7天无订单时提醒我"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">异常预警</span>
+                        <p class="query">"当某个客户单日业绩突然大幅波动（涨跌超过100%）时通知我"</p>
+                    </div>
+
+                    <h3>📊 自定义推送</h3>
+                    <div class="example-box">
+                        <span class="label">排名推送</span>
+                        <p class="query">"每周推送我在团队中的业绩排名和与上周排名变化"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户动态</span>
+                        <p class="query">"当我的休眠客户重新下单时，立即推送通知给我"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">市场动态</span>
+                        <p class="query">"设置推送：当某个国家市场出现大单（超过5万利润）时通知我"</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <span class="label">💡 推送功能说明</span>
+                        <p style="color: var(--text-primary); margin-bottom: 10px;"><strong>推送功能即将上线，敬请期待！</strong></p>
+                        <ul>
+                            <li><strong>推送渠道：</strong>支持企业微信、邮件等多种方式</li>
+                            <li><strong>自定义规则：</strong>可设置推送时间、频率和触发条件</li>
+                            <li><strong>智能汇总：</strong>AI自动汇总关键数据，避免信息过载</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 客户类型分析 -->
+                <div class="section" id="section-customer">
+                    <h2>👥 业务员视角：客户类型分析提问场景</h2>
+                    <p>业务员对客户资源的管理和分析提问，帮助优化客户策略：</p>
+
+                    <h3>🆕 新客户分析</h3>
+                    <div class="example-box">
+                        <span class="label">新客户统计</span>
+                        <p class="query">"我2025年1月新开发了多少个客户？贡献了多少业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">新客户详情</span>
+                        <p class="query">"我今年新客户主要分布在哪些国家？主要做什么业务？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">转化分析</span>
+                        <p class="query">"我新开发的客户中，有多少已经产生了实际业绩？转化率是多少？"</p>
+                    </div>
+
+                    <h3>💎 成熟客户分析</h3>
+                    <div class="example-box">
+                        <span class="label">成熟客户业绩</span>
+                        <p class="query">"我的成熟客户2025年Q1贡献了多少业绩？占我总业绩的比例是多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">大客户排名</span>
+                        <p class="query">"我的TOP10大客户是哪些？各自贡献了多少利润？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户增长</span>
+                        <p class="query">"我的成熟客户今年和去年相比，业绩是增长还是下降了？变化最大的是哪几个？"</p>
+                    </div>
+
+                    <h3>🔄 激活客户分析</h3>
+                    <div class="example-box">
+                        <span class="label">激活统计</span>
+                        <p class="query">"2025年1月我激活了多少个沉睡客户？重新产生了多少业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">流失预警</span>
+                        <p class="query">"我有哪些客户最近3个月没有订单了？有流失风险的客户有多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户活跃度</span>
+                        <p class="query">"我的客户中，活跃客户、休眠客户、流失客户各占多少比例？"</p>
+                    </div>
+
+                    <h3>📊 客户结构分析</h3>
+                    <div class="example-box">
+                        <span class="label">客户分层</span>
+                        <p class="query">"帮我分析一下我的客户结构：按业绩贡献分为A/B/C三类，各有多少个？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">业务覆盖</span>
+                        <p class="query">"我的客户中，同时做短信+设备的有多少？只做单一业务的有多少？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">客户健康度</span>
+                        <p class="query">"综合分析我的客户健康度：新客户占比、成熟客户占比、客户流失率各是多少？"</p>
+                    </div>
+                </div>
+
+                <!-- 客户流失预警分析 -->
+                <div class="section" id="section-churn">
+                    <h2>⚠️ 业务员视角：客户流失预警分析提问场景</h2>
+                    <p>帮助业务员及时识别流失风险客户，采取挽回措施，保护客户资产：</p>
+
+                    <h3>🔍 流失风险识别</h3>
+                    <div class="example-box">
+                        <span class="label">订单断档</span>
+                        <p class="query">"我有哪些客户连续2个月没有下单了？列出客户名称和最后下单时间"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">业绩骤降</span>
+                        <p class="query">"我的哪些客户本月业绩比上月下降超过50%？下降原因可能是什么？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">沉睡名单</span>
+                        <p class="query">"帮我列出最近90天没有任何业绩的客户清单，按历史贡献排序"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">异常信号</span>
+                        <p class="query">"我的客户中，有哪些订单频率明显下降？从原来月均3单降到月均1单以下的？"</p>
+                    </div>
+
+                    <h3>📊 流失风险评估</h3>
+                    <div class="example-box">
+                        <span class="label">风险等级</span>
+                        <p class="query">"根据下单频率和业绩变化，帮我把客户分为高风险、中风险、低风险三类"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">损失预估</span>
+                        <p class="query">"如果这些高风险客户全部流失，我会损失多少月均业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">历史对比</span>
+                        <p class="query">"今年我的客户流失率和去年同期相比是上升还是下降了？变化趋势如何？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">重点关注</span>
+                        <p class="query">"在有流失风险的客户中，哪些是A类大客户？需要重点关注的TOP5是？"</p>
+                    </div>
+
+                    <h3>🎯 流失原因分析</h3>
+                    <div class="example-box">
+                        <span class="label">业务变化</span>
+                        <p class="query">"流失客户主要是哪类业务在减少？短信、语音还是设备？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">竞争分析</span>
+                        <p class="query">"我流失的客户之前主要做什么产品？是否集中在某个厂家或型号？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">时间规律</span>
+                        <p class="query">"客户流失主要发生在哪些月份？是否有季节性规律？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">区域分布</span>
+                        <p class="query">"流失客户主要分布在哪些国家或区域？是否有集中趋势？"</p>
+                    </div>
+
+                    <h3>💡 挽回策略支持</h3>
+                    <div class="example-box">
+                        <span class="label">优先级排序</span>
+                        <p class="query">"按历史贡献和挽回可能性，哪些流失风险客户应该优先联系？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">历史偏好</span>
+                        <p class="query">"这些高风险客户之前主要购买什么产品？有什么业务偏好？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">挽回成效</span>
+                        <p class="query">"过去3个月我成功激活了多少个沉睡客户？挽回了多少业绩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">跟进建议</span>
+                        <p class="query">"针对这些流失风险客户，分析他们的历史合作情况，给出跟进建议"</p>
+                    </div>
+
+                    <h3>📈 流失趋势监控</h3>
+                    <div class="example-box">
+                        <span class="label">月度趋势</span>
+                        <p class="query">"帮我分析过去6个月每月的客户流失数量和流失率趋势"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">净增减</span>
+                        <p class="query">"每月新增客户数和流失客户数对比，我的客户池是在增长还是萎缩？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">预警统计</span>
+                        <p class="query">"目前我有多少个客户处于流失预警状态？比上个月多了还是少了？"</p>
+                    </div>
+                    <div class="example-box">
+                        <span class="label">健康报告</span>
+                        <p class="query">"生成我的客户健康度月度报告：活跃率、休眠率、流失率、新增率各是多少？"</p>
+                    </div>
+
+                    <div class="warning-box">
+                        <span class="label">💡 流失预警最佳实践</span>
+                        <ul>
+                            <li><strong>定期检查：</strong>建议每周查看一次流失风险客户名单</li>
+                            <li><strong>及时响应：</strong>对30天未下单的客户主动联系了解情况</li>
+                            <li><strong>分级管理：</strong>优先关注高价值客户的流失风险</li>
+                            <li><strong>记录跟进：</strong>挽回客户后记录原因，形成经验积累</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 最佳实践 -->
+                <div class="section" id="section-tips">
+                    <h2>使用技巧与最佳实践</h2>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>技巧</th>
+                                    <th>说明</th>
+                                    <th>示例</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>明确时间范围</td>
+                                    <td>指定具体的时间段可获得更精准结果</td>
+                                    <td>"2025年9月份的销售数据"</td>
+                                </tr>
+                                <tr>
+                                    <td>指定分析维度</td>
+                                    <td>说明按什么维度分析</td>
+                                    <td>"按产品类型/按区域/按团队分析"</td>
+                                </tr>
+                                <tr>
+                                    <td>追问细化</td>
+                                    <td>对初步结果不满意可继续追问</td>
+                                    <td>"能再细分到具体产品型号吗？"</td>
+                                </tr>
+                                <tr>
+                                    <td>要求可视化</td>
+                                    <td>明确要求生成图表</td>
+                                    <td>"请用柱状图展示数据对比"</td>
+                                </tr>
+                                <tr>
+                                    <td>对比分析</td>
+                                    <td>进行同比/环比对比</td>
+                                    <td>"与去年同期相比有什么变化"</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="warning-box">
+                        <span class="label">⚠️ 注意事项</span>
+                        <ul>
+                            <li>数据查询结果基于当前数据库中的数据，请确保数据已及时更新</li>
+                            <li>复杂查询可能需要较长执行时间，请耐心等待</li>
+                            <li>如遇到异常结果，可尝试换一种表达方式重新提问</li>
+                            <li>敏感数据查询需要相应权限，请联系管理员授权</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="section" id="section-faq">
+                    <h2>常见问题 FAQ</h2>
+
+                    <h3>📊 数据相关问题</h3>
+
+                    <h4>Q1：系统支持哪些类型的数据分析？</h4>
+                    <p>支持销售数据、库存数据、业绩数据等多维度分析，包括趋势分析、对比分析、排名分析、异常诊断等。目前主要覆盖R端业绩数据，包括设备销售、短信、语音等业务线。</p>
+
+                    <h4>Q2：数据更新频率是怎样的？最新能查到什么时候的数据？</h4>
+                    <p>数据每日凌晨更新，一般可查询到前一天（T-1）的数据。如遇数据延迟，建议联系AI小组确认数据状态。</p>
+
+                    <h4>Q3：为什么我查询的数据和财务报表有差异？</h4>
+                    <p>可能存在以下差异原因：<br>
+                        • <strong>汇率计算差异：</strong>财务按月平均汇率结算，AI智能体按每日实时汇率换算<br>
+                        • <strong>费用扣除差异：</strong>财务会扣除代理商、星推官、赠送及测试等费用，AI智能体未扣除<br>
+                        • <strong>数据口径差异：</strong>确认查询条件（时间范围、业务类型等）是否与财务报表一致</p>
+
+                    <h4>Q4：能查询到多久之前的历史数据？</h4>
+                    <p>目前系统数据从2024年7月开始较为完整。2024年7月之前的数据可能存在维度缺失，建议查询2024年7月之后的数据以获得更准确的结果。</p>
+
+                    <h3>🔐 权限相关问题</h3>
+
+                    <h4>Q5：我能查看哪些数据？如何知道自己的权限范围？</h4>
+                    <p>系统会根据您的工号自动识别权限。第一次提问时，系统会返回您的权限信息，包括可查看的数据范围。如需扩展权限，请联系管理员。</p>
+
+                    <h4>Q6：为什么提示我没有权限查看某些数据？</h4>
+                    <p>这是数据安全控制。不同角色有不同的数据访问范围：<br>
+                        • 业务员：通常只能查看自己及团队的数据<br>
+                        • 主管/经理：可查看下属团队的数据<br>
+                        • 白名单用户：可查看全部数据<br>
+                        如需查看更多数据，请联系管理员申请权限。</p>
+
+                    <h3>💬 提问技巧问题</h3>
+
+                    <h4>Q7：查询结果不准确怎么办？</h4>
+                    <p>可以尝试以下方法：<br>
+                        • 更明确地描述需求，添加时间范围、具体维度等约束条件<br>
+                        • 查看执行过程中的SQL语句，判断是否符合预期<br>
+                        • 换一种表达方式重新提问<br>
+                        • 如仍有问题，可联系AI小组反馈</p>
+
+                    <h4>Q8：如何让提问更高效？</h4>
+                    <p>建议包含以下要素：<br>
+                        • <strong>时间范围：</strong>"2025年1月"、"上个月"、"最近3个月"<br>
+                        • <strong>分析维度：</strong>"按团队"、"按业务员"、"按厂家型号"<br>
+                        • <strong>指标要求：</strong>"营收"、"利润"、"销量"、"利润率"<br>
+                        • <strong>对比需求：</strong>"同比"、"环比"、"和去年相比"</p>
+
+                    <h4>Q9：可以进行多轮追问吗？</h4>
+                    <p>可以。系统支持多轮对话，您可以在前一次查询结果的基础上继续追问，例如：<br>
+                        • "能再细分到具体型号吗？"<br>
+                        • "这个数据能用柱状图展示吗？"<br>
+                        • "上面的TOP5客户具体是哪些？"</p>
+
+                    <h4>Q10：系统能理解口语化的问法吗？</h4>
+                    <p>可以。系统支持自然语言理解，您可以用日常交流的方式提问，例如：<br>
+                        • "上月我卖了多少货？"<br>
+                        • "最近生意怎么样？"<br>
+                        • "帮我看看哪个客户贡献最大"</p>
+
+                    <h3>🛠️ 功能相关问题</h3>
+
+                    <h4>Q11：系统能做哪些类型的分析？</h4>
+                    <p>系统支持多种分析类型：<br>
+                        • <strong>趋势分析：</strong>按时间维度查看业绩变化趋势（日/周/月/季/年）<br>
+                        • <strong>对比分析：</strong>同比、环比、业务员对比、团队对比、厂家对比等<br>
+                        • <strong>占比分析：</strong>各业务/客户/产品的占比构成<br>
+                        • <strong>排名分析：</strong>TOP N排名、业绩排行榜<br>
+                        • <strong>明细查询：</strong>查看具体的客户、订单、产品明细<br>
+                        • <strong>异常诊断：</strong>分析业绩下降原因、识别异常数据</p>
+
+                    <h4>Q12：历史对话会保存吗？</h4>
+                    <p>会的。您的历史对话会保存在左侧边栏，方便您回顾之前的分析结果。建议给重要的对话添加标题便于查找。</p>
+
+                    <h4>Q13：系统能生成图表吗？支持哪些图表类型？</h4>
+                    <p>可以。系统支持根据数据自动生成图表，也可以在提问时明确指定图表类型：<br>
+                        • <strong>柱状图：</strong>适合对比分析，如"用柱状图展示各月业绩"<br>
+                        • <strong>折线图：</strong>适合趋势分析，如"用折线图展示趋势变化"<br>
+                        • <strong>饼图：</strong>适合占比分析，如"用饼图展示各业务占比"<br>
+                        • <strong>表格：</strong>适合明细数据展示</p>
+
+                    <h4>Q14：系统能理解哪些时间表达方式？</h4>
+                    <p>系统支持多种自然语言时间表达：<br>
+                        • <strong>相对时间：</strong>"昨天"、"上周"、"上个月"、"去年"、"最近7天"、"过去3个月"<br>
+                        • <strong>具体时间：</strong>"2025年1月"、"2025年Q1"、"2025年上半年"<br>
+                        • <strong>时间范围：</strong>"从1月到3月"、"2024年7月至今"<br>
+                        • <strong>对比时间：</strong>"今年vs去年"、"本月和上月对比"</p>
+
+                    <h4>Q15：可以查看系统生成的SQL语句吗？</h4>
+                    <p>可以。系统采用透明化设计，在每次查询时都会展示：<br>
+                        • <strong>思路思考：</strong>AI如何理解您的问题<br>
+                        • <strong>执行计划：</strong>将问题拆解为哪些步骤<br>
+                        • <strong>SQL语句：</strong>具体执行的查询代码<br>
+                        • <strong>执行结果：</strong>原始数据和分析结论<br>
+                        这有助于您验证查询逻辑是否正确。</p>
+
+                    <h4>Q16：能进行多维度下钻分析吗？</h4>
+                    <p>可以。您可以先查询汇总数据，然后通过追问逐层下钻：<br>
+                        • 第一步："我2025年1月的总业绩是多少？"（汇总）<br>
+                        • 第二步："按业务类型拆分看看"（第一层下钻）<br>
+                        • 第三步："设备业务按厂家再细分呢？"（第二层下钻）<br>
+                        • 第四步："SK厂家的具体型号销量明细"（第三层下钻）</p>
+
+                    <h4>Q17：系统能识别客户类型吗？</h4>
+                    <p>可以。系统能识别并分析以下客户类型：<br>
+                        • <strong>新客户：</strong>当月首次产生业绩的客户<br>
+                        • <strong>成熟客户：</strong>连续多月有业绩的稳定客户<br>
+                        • <strong>激活客户：</strong>沉睡后重新恢复交易的客户<br>
+                        • <strong>流失风险客户：</strong>业绩持续下降或长期无交易的客户</p>
+
+                    <h4>Q18：系统有什么是做不到的？</h4>
+                    <p>目前系统的能力边界：<br>
+                        • ❌ 不能查询目标/预算数据（系统暂无业务员目标数据）<br>
+                        • ❌ 不能进行预测分析（只能分析历史数据）<br>
+                        • ❌ 不能直接修改数据<br>
+                        • ❌ 不能查询非业绩类数据（如HR、财务凭证等）<br>
+                        • ❌ 不能查询通道相关数据（计划后续支持）<br>
+                        • ⚠️ 复杂跨表关联查询可能不够准确，建议拆分提问</p>
+
+                    <h4>Q19：查询很慢怎么办？</h4>
+                    <p>复杂查询可能需要较长时间，一般原因：<br>
+                        • 时间范围太大（如查询全年数据）<br>
+                        • 维度太多（同时按多个维度分组）<br>
+                        • 数据量大（涉及大量明细数据）<br>
+                        建议适当缩小查询范围或分步查询。</p>
+
+                    <h4>Q20：能导出查询结果吗？</h4>
+                    <p>目前<strong>暂不支持直接导出</strong>，但您可以：<br>
+                        • 复制表格数据到Excel<br>
+                        • 截图保存分析结果<br>
+                        • 导出功能正在规划中，敬请期待</p>
+
+                    <h4>Q21：能分享分析结果给同事吗？</h4>
+                    <p>目前<strong>暂不支持直接分享</strong>功能。如需分享，建议：<br>
+                        • 截图发送关键分析结果<br>
+                        • 复制数据表格内容<br>
+                        • 分享功能正在规划中</p>
+
+                    <h3>❓ 其他问题</h3>
+
+                    <h4>Q22：遇到系统报错怎么办？</h4>
+                    <p>可以尝试：<br>
+                        • 刷新页面后重新提问<br>
+                        • 简化问题描述后重试<br>
+                        • 如持续报错，请截图反馈给AI小组处理</p>
+
+                    <h4>Q23：如何反馈问题或提出建议？</h4>
+                    <p>欢迎通过以下方式反馈：<br>
+                        • 直接联系AI小组成员<br>
+
+                    <h4>Q24：未来会有哪些新功能？</h4>
+                    <p>我们正在规划以下功能：<br>
+                        • 📊 更丰富的可视化图表类型<br>
+                        • 🔔 定时推送和预警提醒<br>
+                        • 📱 移动端支持<br>
+                        • 🎯 通道相关的数据分析<br>
+                        请关注产品更新公告！</p>
+                </div>
+
+                <!-- 总结 -->
+                <div class="section" id="section-summary">
+                    <h2>培训总结</h2>
+                    <p>AI DataAgent让数据分析变得简单高效：</p>
+                    <ul>
+                        <li>🗣️ 用自然语言提问，无需学习SQL</li>
+                        <li>🔍 透明的执行过程，可追溯可验证</li>
+                        <li>📈 自动生成可视化图表，直观呈现数据</li>
+                        <li>💡 支持多轮对话，深入挖掘数据价值</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-size: 1.1rem; color: var(--primary-light);">
+                        <strong>立即尝试：</strong> 打开产品，输入您的第一个问题，体验AI数据分析的便捷！
+                    </p>
+                </div>
+
+                <!-- 产品规划 -->
+                <div class="section" id="section-roadmap">
+                    <h2>产品规划路线图</h2>
+                    <p>我们将持续优化AI DataAgent，为您带来更好的使用体验和更强大的分析能力：</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>🎨 前台展示优化</h4>
+                                <p><strong>目标：</strong>提升用户体验，让数据分析结果更直观易懂</p>
+                                <ul style="margin-top: 10px;">
+                                    <li><strong>界面交互优化：</strong>简化操作流程，优化对话界面布局，提供更流畅的交互体验</li>
+                                    <li><strong>可视化增强：</strong>新增更多图表类型（热力图、漏斗图、桑基图等），支持图表自定义配置</li>
+                                    <li><strong>结果展示优化：</strong>智能数据摘要，关键指标突出显示，异常数据自动标注</li>
+                                    <li><strong>响应式设计：</strong>支持移动端访问，随时随地进行数据分析</li>
+                                    <li><strong>主题定制：</strong>支持深色模式、浅色模式切换，个性化界面配置</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>⚡ 后台性能优化</h4>
+                                <p><strong>目标：</strong>提升系统响应速度和处理能力，支持更复杂的分析场景</p>
+                                <ul style="margin-top: 10px;">
+                                    <li><strong>查询性能优化：</strong>智能SQL优化，查询缓存机制，复杂查询响应时间减少50%</li>
+                                    <li><strong>并发处理能力：</strong>支持多用户并发访问，系统吞吐量提升3倍</li>
+                                    <li><strong>大数据支持：</strong>优化大数据集处理能力，支持千万级数据秒级响应</li>
+                                    <li><strong>模型推理优化：</strong>升级AI模型，提升意图理解准确率至95%以上</li>
+                                    <li><strong>智能预加载：</strong>基于历史数据预测常用查询，提前准备结果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>🔔 任务推送与员工自定义</h4>
+                                <p><strong>目标：</strong>主动数据服务，让AI助手成为您的专属数据管家</p>
+                                <ul style="margin-top: 10px;">
+                                    <li><strong>定时分析任务：</strong>支持设置定时分析任务（日报、周报、月报），自动生成并推送分析结果</li>
+                                    <li><strong>阈值预警：</strong>自定义业务指标监控规则，异常情况实时推送提醒</li>
+                                    <li><strong>个性化看板：</strong>员工可自定义关注的数据指标和维度，创建专属数据看板</li>
+                                    <li><strong>多渠道推送：</strong>支持企业微信、邮件、钉钉等多种推送方式</li>
+                                    <li><strong>智能推荐：</strong>基于用户角色和历史行为，智能推荐相关分析内容</li>
+                                    <li><strong>协作分享：</strong>分析结果一键分享给团队成员，支持批注和讨论</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-box" style="margin-top: 30px;">
+                        <span class="label">💬 我们期待您的反馈</span>
+                        <p style="color: var(--text-primary); margin-top: 15px;">
+                            您的使用体验和建议对我们非常重要！如果您有任何功能需求、改进建议或使用问题，欢迎随时联系AI小组。
+                            我们将根据业务需求的优先级，持续迭代优化产品功能。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <p>天一泓AI平台 · AI DataAgent 产品培训材料</p>
+                    <p>如有问题请联系：AI小组</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        // Smooth scroll and active state
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Remove active from all items
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+
+                // Add active to clicked item
+                this.classList.add('active');
+
+                // Close sidebar on mobile
+                if (window.innerWidth <= 1024) {
+                    toggleSidebar();
+                }
+
+                // Smooth scroll to section
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Update active state on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('.section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
